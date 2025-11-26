@@ -1,8 +1,9 @@
 # 🎬 PL-Categorize
 
-**Categorizador Profesional de Playlists IPTV** con base de datos integrada.
+**Categorizador Profesional de Playlists IPTV** con base de datos integrada. Incluye extensión para VLC Media Player.
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![VLC Extension](https://img.shields.io/badge/VLC-Extension-orange.svg)](https://www.videolan.org/vlc/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## ✨ Características
@@ -186,17 +187,69 @@ Soporta todos los códigos ISO:
 
 ## 📁 Estructura de Archivos
 
-```
+```text
 PL-Categorize/
-├── pl_categorize.py      # Script principal
-├── requirements.txt      # Dependencias
-├── README.md             # Este archivo
-└── ~/.cache/pl-categorize/  # Cache de BD (auto-generado)
+├── pl_categorize.py          # Script principal CLI
+├── vlc-extensions/
+│   └── pl_categorize.lua     # Extensión VLC v1.0
+├── requirements.txt          # Dependencias
+├── README.md                 # Este archivo
+├── LICENSE                   # Licencia MIT
+└── ~/.cache/pl-categorize/   # Cache de BD (auto-generado)
     ├── channels.json
     ├── categories.json
     ├── countries.json
     └── languages.json
 ```
+
+---
+
+## 🔌 Extensión VLC Media Player
+
+PL-Categorize incluye una extensión nativa para VLC que permite categorizar playlists directamente desde el reproductor.
+
+### Instalación de la extensión VLC
+
+```bash
+# Linux
+cp vlc-extensions/pl_categorize.lua ~/.local/share/vlc/lua/extensions/
+
+# macOS
+cp vlc-extensions/pl_categorize.lua ~/Library/Application\ Support/org.videolan.vlc/lua/extensions/
+
+# Windows
+copy vlc-extensions\pl_categorize.lua %APPDATA%\vlc\lua\extensions\
+```
+
+### Uso en VLC
+
+1. Abre VLC Media Player
+2. Carga una playlist IPTV
+3. Ve a **Ver → PL-Categorize**
+4. Selecciona el formato de salida (index, categorized, folders)
+5. Haz clic en **"▶ Categorizar"**
+6. Una terminal mostrará el progreso
+7. Usa **"Cargar Playlist Categorizada"** cuando termine
+
+### Funciones de la extensión
+
+| Función | Descripción |
+|---------|-------------|
+| **Categorizar Playlist** | Exporta y categoriza la playlist actual |
+| **Cargar Playlist Categorizada** | Importa la playlist procesada de vuelta a VLC |
+| **Configuración** | Ajusta la ruta del script Python |
+
+### Requisitos de la extensión
+
+- VLC Media Player 3.0+
+- Python 3.10+
+- rich y rapidfuzz instalados
+
+```bash
+pip install rich rapidfuzz
+```
+
+---
 
 ## 🤝 Integración con PL-Checker
 
